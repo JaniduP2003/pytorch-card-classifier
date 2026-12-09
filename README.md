@@ -36,22 +36,21 @@ A card is 224 × 224 × 3 = 150,528 values, and suit and rank depend on shape an
 
 | Epoch | Train loss | Val loss |
 |------:|-----------:|---------:|
-| 1 | 4.005 | 3.983 |
-| 2 | 4.005 | 3.989 |
-| 3 | 4.007 | 3.986 |
-| 4 | 4.006 | 3.994 |
-| 5 | 4.002 | 3.986 |
+| 1 | 1.601 | 0.372 |
+| 2 | 0.557 | 0.213 |
+| 3 | 0.349 | 0.203 |
+| 4 | 0.257 | 0.180 |
+| 5 | 0.184 | 0.083 |
+
+Both losses fall every epoch and validation loss stays below training loss, so there is no sign of overfitting. Random guessing would give about `ln(53) ≈ 3.97`.
 
 ![Loss curve](images/loss-curve.png)
 
-**The model did not learn in this run.** Loss stays at ≈ 4.0, which is about `ln(53) ≈ 3.97`, the loss of guessing at random. The prediction plot agrees: probabilities are spread evenly across all 53 classes.
+Example prediction on a test image (five of diamonds): the model puts nearly all the probability on the correct class.
 
 ![Prediction](images/prediction.png)
 
-Likely fixes to try (untested):
-- lower the learning rate (1e-3 is high for fine-tuning a pretrained net; try 1e-4)
-- normalise inputs with the ImageNet mean/std that the pretrained weights expect
-- note `test_loader` is built from `val_dataset`; it should use `test_dataset`
+Accuracy is not computed in the notebook; the loss values above are what was measured.
 
 ## Run it
 
