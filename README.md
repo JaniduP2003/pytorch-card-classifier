@@ -54,11 +54,18 @@ Accuracy is not computed in the notebook; the loss values above are what was mea
 
 ## Run it
 
+Trained on **Kaggle** with the **GPU T4 x2** accelerator (15 GB GPU memory each, 30 GB RAM, 57.6 GB disk). The code uses one GPU (`cuda:0`); it peaked at about 1.2 GB of GPU memory and 3.7 GB of RAM.
+
+1. Create a Kaggle notebook and upload `card-classifier-pytorch.ipynb`.
+2. Add the dataset [Cards Image Dataset-Classification](https://www.kaggle.com/datasets/gpiosenka/cards-image-datasetclassification) through **Add Input**.
+3. In the notebook settings, set **Accelerator** to **GPU T4 x2** (or any GPU) and turn **Internet** on, so `timm` can download the pretrained weights.
+4. Run all cells.
+
+To run locally, install the packages below and change the `/kaggle/input/...` paths to your copy of the dataset. A GPU is strongly recommended.
+
 ```bash
 pip install torch torchvision timm pandas numpy matplotlib tqdm
 ```
-
-Open the notebook on Kaggle with the dataset attached (paths start with `/kaggle/input/...`), or change the folder paths to your local copy. A GPU is strongly recommended.
 
 ## License
 
